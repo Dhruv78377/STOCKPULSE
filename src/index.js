@@ -1,17 +1,32 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import {BrowserRouter, Routes, Route} from "react-router-dom";
 import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import HomePage from './landing_page/home/Homepage';
+import About from './landing_page/about/About';
+import SignUp from './landing_page/signup/SignUp';
+import Pricing from './landing_page/pricing/Pricing';
+import Support from './landing_page/support/Support';
+import Product from './landing_page/product/Product'; 
+import Navbar from './landing_page/Navbar';
+import Footer from './landing_page/Footer';
+import NotFound from './landing_page/NotFound';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const container = document.getElementById('root');
+const root = ReactDOM.createRoot(container);
+
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+  <BrowserRouter>
+    <Navbar />
+    <Routes>
+      <Route path='/' element={<HomePage/>}/>
+      <Route path='/about' element={<About/>}/>
+      <Route path='/signup' element={<SignUp/>}/>
+      <Route path='/pricing' element={<Pricing/>}/>
+      <Route path='/support' element={<Support/>}/>
+      <Route path='/product' element={<Product/>}/>
+      <Route path='*' element={<NotFound/>}/>
+    </Routes>
+    <Footer />
+  </BrowserRouter>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
